@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Что блокирует твои деньги — узнай по дате рождения | Мария Тимашкова</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#060410;--surface:rgba(255,255,255,0.03);--border:rgba(184,164,255,0.1);--text:#f4f1ff;--text-muted:rgba(244,241,255,0.5);--node-bg:rgba(18,8,38,0.85);--display-font:'Fraunces',serif;--body-font:'Manrope',sans-serif;--ch-mulad:#E23D3D;--ch-svadh:#FF8A3D;--neon-green:#b8ff3a;--neon-green-soft:#5dd62b}
+.matrix-app{font-family:var(--body-font);background:var(--bg);background-image:radial-gradient(ellipse at top,#1a0838 0%,#0a0420 50%,#030208 100%);color:var(--text);width:100%;padding:40px 0 60px;position:relative;overflow-x:hidden}
+.matrix-app *{box-sizing:border-box}
+.matrix-app::before{content:'';position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,0.5),transparent),radial-gradient(1px 1px at 60% 70%,rgba(184,255,58,0.3),transparent),radial-gradient(2px 2px at 80% 10%,rgba(123,97,255,0.5),transparent),radial-gradient(1px 1px at 40% 80%,rgba(255,255,255,0.25),transparent);pointer-events:none;z-index:0}
+.container{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:24px 14px}
+.hero{margin-bottom:28px;animation:fadeUp .8s ease-out}
+.hero-eyebrow{font-size:13px;color:var(--neon-green);font-weight:600;text-align:center;margin-bottom:12px;text-shadow:0 0 12px rgba(184,255,58,.3)}
+.hero h1{font-family:var(--display-font);font-weight:400;line-height:1.12;margin-bottom:18px;font-size:clamp(22px,5vw,32px);text-align:center}
+.hero h1 em{font-style:italic;color:var(--neon-green);text-shadow:0 0 20px rgba(184,255,58,.25)}
+.hero-bullets{text-align:center;font-size:15px;line-height:1.7;color:var(--text);max-width:520px;margin:0 auto 18px;opacity:.9}
+.hero-sub{text-align:center;font-family:var(--display-font);font-size:22px;font-style:italic;font-weight:500;margin-bottom:6px}
+.hero-formula{text-align:center;font-size:12px;color:var(--text-muted);letter-spacing:.05em;margin-bottom:24px}
+.form-card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:24px 22px;margin-bottom:32px;animation:fadeUp .8s ease-out .2s both}
+.form-intro{text-align:center;font-size:14px;color:var(--text);margin-bottom:14px;line-height:1.5;font-weight:500}
+.form-intro strong{color:var(--neon-green)}
+.date-input-wrap{display:flex;justify-content:center;margin-bottom:18px}
+.date-input-wrap input{width:100%;max-width:280px;background:var(--node-bg);border:1px solid var(--border);border-radius:14px;padding:16px 12px;color:var(--text);font-family:var(--display-font);font-size:26px;font-weight:500;text-align:center;-moz-appearance:textfield}
+.date-input-wrap input::-webkit-outer-spin-button,.date-input-wrap input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.date-input-wrap input:focus{outline:none;border-color:var(--neon-green);box-shadow:0 0 0 3px rgba(184,255,58,.2)}
+.date-input-wrap input::placeholder{color:var(--text-muted);opacity:.6}
+.calc-btn{width:100%;background:linear-gradient(135deg,var(--neon-green-soft),var(--neon-green));color:#0a0612;border:none;border-radius:14px;padding:18px;font:700 13px/1 var(--body-font);letter-spacing:.15em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 28px rgba(184,255,58,.35)}
+.error-msg{color:var(--ch-mulad);font-size:13px;text-align:center;margin-top:12px;min-height:18px}
+.result{display:none;animation:fadeUp .8s ease-out}
+.result.show{display:block}
+.blocks-reveal{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:32px 22px;margin-top:24px}
+.blocks-eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;font-weight:600;text-align:center}
+.blocks-date{text-align:center;font-family:var(--display-font);font-size:22px;font-style:italic;color:var(--text);margin-bottom:14px;opacity:.85}
+.blocks-big-circle{width:88px;height:88px;border-radius:50%;background:var(--ch-mulad);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display-font);font-size:42px;font-weight:700;margin:0 auto 18px;box-shadow:0 0 40px rgba(226,61,61,.55)}
+.blocks-reveal h3{font-family:var(--display-font);font-size:clamp(22px,5vw,28px);font-weight:500;line-height:1.3;margin-bottom:22px;text-align:center}
+.blocks-reveal h3 span{font-style:italic;color:var(--ch-mulad)}
+.blocks-list{list-style:none;padding:0;max-width:520px;margin:0 auto}
+.blocks-list li{padding:12px 0 12px 30px;border-bottom:1px solid var(--border);font-size:14.5px;line-height:1.5;color:var(--text);position:relative}
+.blocks-list li:last-child{border-bottom:none}
+.blocks-list li::before{content:'✗';position:absolute;left:0;top:12px;color:var(--ch-mulad);font-weight:700;font-size:16px}
+.offer-block{background:linear-gradient(135deg,rgba(155,77,255,.12),rgba(184,255,58,.06));border:2px solid rgba(184,255,58,.3);border-radius:24px;padding:32px 22px;margin-top:28px;text-align:center;position:relative;overflow:hidden}
+.offer-timer-eyebrow{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--ch-mulad);margin-bottom:10px;font-weight:700;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.6}}
+.offer-timer{font-family:var(--display-font);font-size:42px;font-weight:700;color:var(--ch-mulad);margin-bottom:18px;text-shadow:0 0 25px rgba(226,61,61,.4);letter-spacing:.05em}
+.offer-block h3{font-family:var(--display-font);font-size:clamp(22px,5vw,28px);font-weight:500;line-height:1.3;margin-bottom:16px}
+.offer-block h3 em{font-style:italic;color:var(--neon-green)}
+.offer-intro{font-size:16px;line-height:1.6;color:var(--text);max-width:480px;margin:0 auto 18px;font-weight:500}
+.offer-pains{list-style:none;padding:0;max-width:480px;margin:0 auto 22px;text-align:left}
+.offer-pains li{padding:11px 14px;margin-bottom:8px;background:var(--surface);border:1px solid var(--border);border-radius:12px;font-size:14px;line-height:1.5}
+.offer-product-name{font-family:var(--display-font);font-size:22px;font-style:italic;margin-bottom:26px;line-height:1.4;padding:18px 16px;background:linear-gradient(135deg,rgba(184,255,58,.12),rgba(155,77,255,.08));border:1.5px solid rgba(184,255,58,.3);border-radius:16px}
+.offer-product-name em{color:var(--neon-green);font-style:italic;font-weight:600;font-size:26px;display:inline-block;margin-top:4px;text-shadow:0 0 18px rgba(184,255,58,.35)}
+.offer-inside{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px 18px;margin-bottom:22px;text-align:left}
+.offer-inside-title{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;font-weight:700;text-align:center}
+.offer-inside ul{list-style:none;padding:0}
+.offer-inside li{padding:10px 0;border-bottom:1px solid var(--border);font-size:13.5px;line-height:1.5}
+.offer-inside li:last-child{border-bottom:none}
+.offer-price{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px}
+.price-old{font-family:var(--display-font);font-size:22px;color:var(--text-muted);text-decoration:line-through}
+.price-arrow{color:var(--text-muted);font-size:18px}
+.price-new{font-family:var(--display-font);font-size:38px;font-weight:700;color:var(--neon-green);text-shadow:0 0 25px rgba(184,255,58,.4)}
+.offer-discount{font-size:12px;color:var(--ch-mulad);margin-bottom:20px;font-weight:600;letter-spacing:.05em}
+.offer-btn{background:linear-gradient(135deg,var(--neon-green-soft),var(--neon-green));color:#0a0612;border:none;border-radius:14px;padding:20px 28px;font:800 14px/1.3 var(--body-font);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 40px rgba(184,255,58,.45);width:100%;max-width:420px;margin:0 auto;display:block}
+.offer-warning{margin-top:14px;font-size:11px;color:var(--ch-svadh);font-weight:600;letter-spacing:.05em}
+.reviews-block{margin-top:36px}
+.reviews-title{font-family:var(--display-font);font-size:clamp(20px,4.8vw,26px);font-weight:500;text-align:center;margin-bottom:22px}
+.reviews-title em{font-style:italic;color:var(--neon-green)}
+.reviews-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:720px){.reviews-grid{grid-template-columns:repeat(3,1fr)}}
+.review-card{background:#fff;border-radius:18px;padding:4px;box-shadow:0 8px 30px rgba(0,0,0,.25);overflow:hidden}
+.review-card img{width:100%;display:block;border-radius:14px}
+.backup-block{margin-top:36px;padding:28px 22px;background:var(--surface);border:1px solid var(--border);border-radius:20px;text-align:center}
+.backup-text{font-size:13px;color:var(--text-muted);margin-bottom:18px;line-height:1.5}
+.btn-link{display:block;width:100%;color:#fff!important;text-decoration:none;border:none;border-radius:14px;padding:18px 24px;margin-bottom:12px;font:700 13px/1.3 var(--body-font);letter-spacing:.12em;text-transform:uppercase;text-align:center}
+.btn-vk{background:linear-gradient(135deg,#0077FF,#2787F5);box-shadow:0 8px 30px rgba(0,119,255,.4)}
+.btn-tg{background:linear-gradient(135deg,#229ED9,#2AABEE);box-shadow:0 8px 30px rgba(42,171,238,.4)}
+.contact-block{margin-top:20px;padding:24px 22px;border:1px dashed rgba(184,164,255,.3);border-radius:18px;text-align:center}
+.contact-text{font-size:14px;color:var(--text);margin-bottom:16px;line-height:1.5}
+.contact-btn{display:inline-block;color:var(--text)!important;text-decoration:none;border:1.5px solid var(--text-muted);border-radius:14px;padding:14px 28px;font:600 13px/1.3 var(--body-font);letter-spacing:.1em;text-transform:uppercase}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="matrix-app">
+<div class="container">
+
+<div class="hero">
+<div class="hero-eyebrow">⚡ Для тех, кто хочет больше денег и любимое дело</div>
+<h1>Хочешь узнать, что блокирует <em>именно твои деньги</em> — <em>бесплатно</em>?</h1>
+<div class="hero-bullets">
+Я подготовила персональную расшифровку по твоей задаче души — это цифра, что зашифрована в твоём <strong style="color:#f4f1ff">годе рождения</strong>.<br><br>
+Прочти её сейчас — поймёшь, <strong style="color:#f4f1ff">почему деньги не задерживаются</strong> и что с этим делать.
+</div>
+<div class="hero-sub">Авторский метод расшифровки <strong>Тимашковой Марии</strong></div>
+<div class="hero-formula">Дата рождения + психология · 500+ женщин нашли своё дело</div>
+</div>
+
+<div class="form-card">
+<div class="form-intro">Введи год рождения и узнай <strong>что блокирует твои деньги</strong>:</div>
+<div class="date-input-wrap">
+<input type="number" id="year" placeholder="ГГГГ" min="1900" max="2100" inputmode="numeric">
+</div>
+<button class="calc-btn" id="calc-btn">Узнать что блокирует мои деньги →</button>
+<div class="error-msg" id="error"></div>
+</div>
+
+<div class="result" id="result">
+
+<div class="blocks-reveal">
+<div class="blocks-eyebrow">Твоя задача души</div>
+<div class="blocks-date" id="blocks-date"></div>
+<div class="blocks-big-circle" id="blocks-big-circle">—</div>
+<h3>Что блокирует твои деньги:<br>аркан <span id="blocks-arcana-name">—</span></h3>
+<ul class="blocks-list" id="blocks-list"></ul>
+</div>
+
+<div class="offer-block">
+<div class="offer-timer-eyebrow">⏱ Только 2 часа · таймер идёт</div>
+<div class="offer-timer" id="offer-timer">02:00:00</div>
+<h3>Ты расшифровала <em>одну точку</em></h3>
+<p class="offer-intro">Но чтобы открыть денежный поток и начать влиять на деньги, <strong>необходимо посмотреть</strong>:</p>
+<ul class="offer-pains">
+<li>💼 <strong>В каких сферах и профессиях твои деньги</strong></li>
+<li>🚀 <strong>Найм или работа на себя</strong> — что подходит именно тебе</li>
+<li>🚫 <strong>Что блокирует поступление денег</strong> в твою жизнь</li>
+<li>⚡ <strong>Какие действия внедрить сейчас</strong>, чтобы больше зарабатывать</li>
+<li>🧠 <strong>Какие внутренние проблемы</strong> останавливают твой рост</li>
+</ul>
+<div class="offer-product-name">Всё это разбираем на интенсиве<br><em>«Любимое дело и деньги»</em></div>
+<div class="offer-inside">
+<div class="offer-inside-title">Что ты получишь:</div>
+<ul>
+<li>📚 <strong>5 основных уроков</strong> — пошаговый разбор 3 сфер: профессии, деньги, блоки</li>
+<li>🎁 <strong>5 бонусных уроков</strong> — ресурс, установки, наборы профессий, аудио-разбор</li>
+<li>📖 <strong>22 методички</strong> — в текстовом и видео-сопровождении</li>
+<li>💬 <strong>Чат с ответами</strong> — задавай вопросы 6 дней в неделю</li>
+<li>💻 <strong>Обучающая платформа GetCourse</strong> — смотри из любой страны, с телефона и ноутбука</li>
+</ul>
+</div>
+<div class="offer-price">
+<span class="price-old">2 990 ₽</span>
+<span class="price-arrow">→</span>
+<span class="price-new">1 495 ₽</span>
+</div>
+<div class="offer-discount">🔥 Скидка 50% только для тех, кто прошёл расчёт</div>
+<button class="offer-btn" id="buy-btn">Забрать интенсив со скидкой 50% →</button>
+<div class="offer-warning">⚠️ Скидка действует 2 часа с момента расчёта</div>
+</div>
+
+<div class="reviews-block">
+<h3 class="reviews-title"><em>500+ женщин</em> уже расшифровали свой денежный код</h3>
+<div class="reviews-grid">
+<div class="review-card"><img src="https://static.tildacdn.com/tild6336-3839-4236-b664-376665356264/otzyv-1.jpeg" alt="Отзыв 1" loading="lazy"></div>
+<div class="review-card"><img src="https://static.tildacdn.com/tild3164-3963-4532-a439-366635346334/otzyv-2.jpeg" alt="Отзыв 2" loading="lazy"></div>
+<div class="review-card"><img src="https://static.tildacdn.com/tild6161-3062-4732-a530-383161316563/otzyv-3.jpeg" alt="Отзыв 3" loading="lazy"></div>
+</div>
+</div>
+
+<div class="backup-block">
+<p class="backup-text">Не готова решить сейчас? Забери бесплатный урок в мессенджере</p>
+<a href="https://s.salebot.pro/dengivoronka_vk_0_f?utm_source=nv" target="_blank" class="btn-link btn-vk">📘 Получить бесплатный урок в ВКонтакте</a>
+<a href="https://t.me/mari_timashkova_bot?start=dengivoronka&utm_source=nv" target="_blank" class="btn-link btn-tg">✈️ Получить бесплатный урок в Telegram</a>
+</div>
+
+<div class="contact-block">
+<p class="contact-text">У тебя другой вопрос 🙋🏼‍♀️ или потерялся — пиши мне 👇🏻</p>
+<a href="https://t.me/mari_timashkova1" target="_blank" class="contact-btn">💬 Связаться с Марией</a>
+</div>
+
+</div>
+
+<script id="cae80d7770e31fec290f1e3dd03c0b3d548c7a0e" src="https://mariatimashkova.getcourse.ru/pl/lite/widget/script?id=1603341"></script>
+</div>
+</div>
+
+<script>
+var blocks={
+2:{n:'Жрица',i:['Эгоизм к окружающим','Игнорирование интуиции','Нежелание слышать свои желания и чувства','Недоверие к людям','Закрытость','Розовые очки','Неумение дружить и создавать партнёрство']},
+3:{n:'Императрица',i:['Не ухаживаете за собой','Не занимаетесь творчеством','Плохие отношения с мамой и женщинами','Отказываетесь от семьи и детей','Нытьё и апатия','Жадность и меркантильность']},
+4:{n:'Император',i:['Плохие отношения с отцом','Отсутствие семьи','Страх ответственности','Неуверенность в своих силах','Тирания и насилие','Неуважение к потребностям других','Нет стратегии и плана']},
+5:{n:'Иерофант',i:['Работа без системы и чётких условий','Нежелание создавать свою семью','Не передавать знания','Проблемы с родными','Самозванство','Скупаете курсы и не идёте в практику']},
+6:{n:'Влюблённые',i:['Неумение делать выбор','Сомнения, нерешительность','Сожаления о выборе','Жертвенность','Недоверие людям','Пренебрежение красотой','Жизнь ради других']},
+7:{n:'Колесница',i:['Отсутствие амбициозных целей','Нет планирования','Не делегируете','Неуверенность в себе','Страх показать свои таланты','Страх лидерства','Агрессивность','Лень, апатия','Нет спорта']},
+8:{n:'Справедливость',i:['Обман, ложь','Нет честности с собой','Мошеннические схемы','Несистемность, беспорядок','Отсутствие анализа и логики','Желание быстрых денег','Не влияете на результат клиента','Скупаете курсы и не идёте в практику']},
+9:{n:'Отшельник',i:['Отказ от общения с людьми, закрытость','Отказ передавать знания, обучать других','Страх одиночества','Отказ получать новые знания','Скупаете курсы и не идёте в практику','Синдром самозванца','Чрезмерная аскетичность','Гордыня']},
+10:{n:'Фортуна',i:['Терпеть свою работу','Не слушать интуицию','Не доверять себе','Идти только через тяжесть','Узкое ограничивающее мышление','Не заниматься творчеством','Не заниматься спортом']},
+11:{n:'Сила',i:['Упёртость, неумение уступать','Гонитесь за количеством, а не качеством','Достижение целей любой ценой','Не принимаете свою сексуальность','Зависимость от мамы или плохие отношения','Трудоголизм','Нет движения и спорта','Различные зависимости']},
+12:{n:'Повешенный',i:['Позиция жертвы','Нытьё, жалобы','Неумение говорить нет','Не брать достойную оплату','Заниженная самооценка','Отсутствие отдыха','Страх отпустить старое']},
+13:{n:'Смерть',i:['Отказ от перемен','Не доводите дело до конца','Сидеть на месте','Не менять окружение','Держать в себе знания','Сомнения, страхи','Неуверенность в себе','Цепляться за старое']},
+14:{n:'Умеренность',i:['Не заниматься творчеством','Хотеть быстрых результатов','Не знать чувство меры','Бояться непредсказуемости','Иметь зависимости и плохие привычки','Не слушать интуицию','Терпеть свою работу']},
+15:{n:'Дьявол',i:['Нарушения закона, схемки','Зависимости, разгульный образ жизни','Манипуляции людьми, обман','Грубость, агрессивность']},
+16:{n:'Башня',i:['Отказ от перемен','Бегство от духовного','Не слушать интуицию, себя','Привязка к деньгам','Страхи, сомнения','Неумеренность','Нет смысла и веры в идею']},
+17:{n:'Звезда',i:['Страх показать себя','Отказ вести соцсети','Не верить в себя и свой талант','Низкая самооценка','Сомнения вместо действий','Завышенная самооценка, эгоизм','Гордыня, тщеславие','Не заниматься творчеством','Страх попробовать новое']},
+18:{n:'Луна',i:['Сомнения в себе','Страхи','Нерешительность','Отказ от своей сексуальности','Отказ от визуализации','Негативное мышление','Не следить за мыслями','Зависимости, нарушения закона']},
+19:{n:'Солнце',i:['Плохие отношения в семье','Отказ заниматься любимым делом','Зацикленность на деньгах','Страх лидерства','Отсутствие отдыха','Напряжённое состояние','Сомнения, страхи','Чувство вины','Нелюбовь к себе','Агрессивность, властность','Страх идти в масштаб']},
+20:{n:'Суд',i:['Не развивать интуицию','Проблемы в семье','Держаться за старое','Отсутствие целостности и плана','Детские травмы','Не прислушиваетесь к внутреннему голосу']},
+21:{n:'Мир',i:['Узкое мышление','Ограниченность, закрытость','Страх нового','Отказ от путешествий','Отказ от общения с людьми','Долги','Страх масштаба','Участие в разрушительных проектах']},
+22:{n:'Шут',i:['Держаться за материальное','Страх нового','Ограничивать себя и других','Долги','Не заниматься творчеством','Не путешествовать','Работа в найме с жёсткими условиями','Разгульный образ жизни, зависимости']}
+};
+
+function calcC(year){
+  var sum=String(year).split('').reduce(function(a,d){return a+parseInt(d);},0);
+  while(sum>22) sum=String(sum).split('').reduce(function(a,d){return a+parseInt(d);},0);
+  return sum;
+}
+
+function startTimer(){
+  if(window.__t) return;
+  var sec=7200, el=document.getElementById('offer-timer');
+  function tick(){
+    var h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;
+    el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    if(sec<=0){clearInterval(window.__t);el.textContent='00:00:00';document.querySelector('.offer-warning').textContent='❌ Скидка завершена';}
+    sec--;
+  }
+  tick();
+  window.__t=setInterval(tick,1000);
+}
+
+document.getElementById('buy-btn').addEventListener('click',function(){
+  var w=document.querySelector('[data-payment-link],.gc-widget-button,[id^="gc-widget"]');
+  if(w) w.click();
+  else window.open('https://mariatimashkova.getcourse.ru/','_blank');
+});
+
+document.getElementById('calc-btn').addEventListener('click',function(){
+  var y=parseInt(document.getElementById('year').value);
+  var err=document.getElementById('error');
+  if(!y||y<1900||y>2100){err.textContent='Введите корректный год рождения (4 цифры)';return;}
+  err.textContent='';
+  var c=calcC(y);
+  if(c<2){err.textContent='Расшифровка для этого года недоступна';return;}
+  var d=blocks[c];
+  if(!d){err.textContent='Расшифровка недоступна';return;}
+  document.getElementById('blocks-date').textContent='Год рождения: '+y;
+  document.getElementById('blocks-big-circle').textContent=c;
+  document.getElementById('blocks-arcana-name').textContent=d.n+' ('+c+')';
+  document.getElementById('blocks-list').innerHTML=d.i.map(function(x){return '<li>'+x+'</li>';}).join('');
+  document.getElementById('result').classList.add('show');
+  startTimer();
+  setTimeout(function(){document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});},100);
+});
+
+document.getElementById('year').addEventListener('keypress',function(e){
+  if(e.key==='Enter') document.getElementById('calc-btn').click();
+});
+</script>
+</body>
+</html>
